@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DamHazardKG</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div>
+        <h1>DamHazardKG</h1>
+        <p>
+            Explore U.S. dams and historical disaster declarations
+            through an integrated knowledge graph.
+        </p>
+    </div>
+
+    <div id="server-status" class="status status-loading">
+        Checking server...
+    </div>
+</header>
+
+
+<main class="app-layout">
+
+    <!-- =========================
+         FILTER PANEL
+         ========================= -->
+    <aside class="filter-panel">
+
+        <div class="section-heading">
+            <h2>Filters</h2>
+            <button id="clear-filters" class="text-button" type="button">
+                Clear
+            </button>
+        </div>
+
+        <div class="filter-group">
+            <label for="state-filter">State</label>
+            <select id="state-filter">
+                <option value="">All states</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="county-filter">County FIPS</label>
+            <input
+                id="county-filter"
+                type="text"
+                maxlength="5"
+                inputmode="numeric"
+                placeholder="e.g. 04013"
+            >
+        </div>
+
+        <div class="filter-group">
+            <label for="hazard-potential-filter">Hazard Potential</label>
+            <select id="hazard-potential-filter">
+                <option value="">Any</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="condition-filter">Condition</label>
+            <select id="condition-filter">
+                <option value="">Any</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="eap-filter">Emergency Action Plan</label>
+            <select id="eap-filter">
+                <option value="">Any</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="hazard-filter">Historical Hazard</label>
+            <select id="hazard-filter">
+                <option value="">Flood-related (default)</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="since-filter">Declarations Since</label>
+            <input
+                id="since-filter"
+                type="number"
+                min="1900"
+                max="2026"
+                placeholder="e.g. 2015"
+            >
+        </div>
+
+        <button id="apply-filters" class="primary-button" type="button">
+            Search Dams
+        </button>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+    <section class="content-panel">
+
+        <!-- Preset competency questions -->
+        <section class="preset-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Preset Questions</h2>
+                    <p>
+                        Run predefined semantic queries over the integrated
+                        dam and disaster data.
+                    </p>
+                </div>
+            </div>
+
+            <div id="preset-questions" class="preset-grid">
+                <p class="muted">Loading questions...</p>
+            </div>
+
+        </section>
+
+
+        <!-- Results -->
+        <section class="results-section">
+
+            <div class="results-header">
+
+                <div>
+                    <h2 id="results-title">Dam Results</h2>
+                    <p id="results-summary" class="muted">
+                        Select filters and search the knowledge graph.
+                    </p>
+                </div>
+
+                <div class="results-actions">
+                    <button
+                        id="show-query"
+                        class="secondary-button"
+                        type="button"
+                        disabled
+                    >
+                        Show SPARQL
+                    </button>
+
+                    <button
+                        id="export-csv"
+                        class="secondary-button"
+                        type="button"
+                    >
+                        Export CSV
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- Loading / errors -->
+            <div id="message-box" class="message-box hidden"></div>
+
+
+            <!-- Results table -->
+            <div class="table-wrapper">
+
+                <table id="results-table">
+
+                    <thead>
+                        <tr id="results-head">
+                            <th>Dam ID</th>
+                            <th>Dam Name</th>
+                            <th>County</th>
+                            <th>State</th>
+                            <th>Hazard Potential</th>
+                            <th>Condition</th>
+                            <th>Last Inspection</th>
+                            <th>Declarations</th>
+                            <th>Latest Declaration</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="results-body">
+                        <tr>
+                            <td colspan="9" class="empty-state">
+                                No query has been run yet.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- SPARQL viewer -->
+        <section id="query-panel" class="query-panel hidden">
+
+            <div class="section-heading">
+                <div>
+                    <h2>SPARQL Query</h2>
+                    <p class="muted">
+                        Query generated and executed against DamHazardKG.
+                    </p>
+                </div>
+
+                <button id="close-query" class="text-button" type="button">
+                    Close
+                </button>
+            </div>
+
+            <pre id="query-text"></pre>
+
+        </section>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     COUNTY DETAILS
+     ========================= -->
+<div id="county-overlay" class="overlay hidden"></div>
+
+<aside id="county-panel" class="county-panel">
+
+    <div class="county-header">
+
+        <div>
+            <p class="eyebrow">County Details</p>
+            <h2 id="county-title">County</h2>
+            <p id="county-subtitle" class="muted"></p>
+        </div>
+
+        <button
+            id="close-county"
+            class="close-button"
+            type="button"
+            aria-label="Close county details"
+        >
+            &times;
+        </button>
+
+    </div>
+
+    <div id="county-content">
+        <p class="muted">
+            Select a dam result to view its county's historical declarations.
+        </p>
+    </div>
+
+</aside>
+
+
+<!-- =========================
+     FOOTER
+     ========================= -->
+<footer>
+
+    <div id="kg-counts">
+        Knowledge graph statistics will appear here.
+    </div>
+
+    <p>
+        DamHazardKG shows historical county-level exposure.
+        A disaster declaration associated with a county does not mean
+        that an individual dam was damaged or is at risk.
+    </p>
+
+</footer>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>

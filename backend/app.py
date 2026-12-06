@@ -34,6 +34,7 @@ def run_sparql(query):
     rows = [{c: b[c]["value"] if c in b else None for c in cols} for b in j["results"]["bindings"]]
     return cols, rows
 
+
 @app.after_request
 def allow_local_frontend(resp):
     resp.headers["Access-Control-Allow-Origin"] = "*"
@@ -47,7 +48,7 @@ def bad_request(e):
 
 @app.errorhandler(SparqlUnavailable)
 def unavailable(e):
-    return jsonify(error="Cannot connect to Fuseki"), 503
+    return jsonify(error="The knowledge graph server is not reachable. Is Fuseki running?"), 503
 
 
 def dam_filters():
@@ -58,7 +59,7 @@ def dam_filters():
                 since_year=a.get("since"), limit=a.get("limit", 200), offset=a.get("offset", 0))
 
 
-# endpoints
+# ---------- endpoints ----------
 @app.get("/api/health")
 def health():
     return jsonify(status="ok")
@@ -76,8 +77,8 @@ def meta():
     if _meta_cache["value"] and time.time() - _meta_cache["at"] < 600:
         return jsonify(_meta_cache["value"])
     _, st = run_sparql(PFX + """
-SELECT ?s ?name WHERE { ?s a dh:State ; dh:stateName ?name } ORDER BY ?name""")
-    states = [{"fips": r["s"].rsplit("state_", 1)[-1], "name": r["name"]} for r in st]
+SELECT ?fips ?name WHERE { ?s a dh:State ; dh:stateFipsCode ?fips ; dh:stateName ?name } ORDER BY ?name""")
+    states = [{"fips": r["fips"], "name": r["name"]} for r in st]
     _, cnt = run_sparql(PFX + """
 SELECT ?dams ?counties ?declarations WHERE {
   { SELECT (COUNT(DISTINCT ?x) AS ?dams) WHERE { ?x a dh:Dam } }

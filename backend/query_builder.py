@@ -1,3 +1,4 @@
+
 import re
 
 PFX = ("PREFIX dh: <http://www.semanticweb.org/damhazardkg/ontology#>\n"
@@ -25,7 +26,7 @@ def build_query(state=None, county=None, hazard_potential=None, condition=None, 
     if state:
         if not re.fullmatch(r"\d{2}", str(state)):
             raise ValueError("state must be a 2-digit FIPS code")
-        filters.append(f"?c dh:inState dh:state_{state} .")
+        filters.append(f'?c dh:inState ?st . ?st dh:stateFipsCode "{state}" .')
     if county:
         if not re.fullmatch(r"\d{5}", str(county)):
             raise ValueError("county must be a 5-digit FIPS code")
@@ -63,9 +64,10 @@ def build_query(state=None, county=None, hazard_potential=None, condition=None, 
 SELECT ?nidId ?damName ?countyName ?stateName ?hazardPotential ?condition ?lastInspection
        (COUNT(DISTINCT ?d) AS ?declarations) (MAX(?dd) AS ?latestDeclaration)
 WHERE {{
-  ?dam a dh:Dam ; dh:nidId ?nidId ; dh:damName ?damName ; dh:locatedInCounty ?c .
+  ?dam a dh:Dam ; dh:nidId ?nidId ; dh:locatedInCounty ?c .
   ?c dh:countyName ?countyName ; dh:inState ?st . ?st dh:stateName ?stateName .
 {filter_block}
+  OPTIONAL {{ ?dam dh:damName ?damName }}
   OPTIONAL {{ ?dam dh:hasHazardPotential ?hp . BIND (STRAFTER(STR(?hp), "hazardPotential_") AS ?hazardPotential) }}
   OPTIONAL {{ ?dam dh:hasConditionRating ?cr . BIND (STRAFTER(STR(?cr), "condition_") AS ?condition) }}
   OPTIONAL {{ ?dam dh:lastInspectionDate ?lastInspection }}

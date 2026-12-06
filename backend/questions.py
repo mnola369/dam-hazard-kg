@@ -11,12 +11,13 @@ PRESETS = {
         "sparql": """
 SELECT ?nidId ?damName ?countyName ?stateName (COUNT(DISTINCT ?ev) AS ?flashFloods)
 WHERE {
-  ?dam a dh:Dam ; dh:nidId ?nidId ; dh:damName ?damName ;
+  ?dam a dh:Dam ; dh:nidId ?nidId ;
        dh:hasHazardPotential dh:hazardPotential_High ; dh:locatedInCounty ?c .
   ?c dh:countyName ?countyName ; dh:inState ?st .  ?st dh:stateName ?stateName .
   #STATE#
   ?ev a dh:FlashFloodEvent ; dh:affectedCounty ?c ; dh:eventYear ?yr .
   FILTER (?yr >= 2015 && ?yr <= 2024)
+  OPTIONAL { ?dam dh:damName ?damName }
 }
 GROUP BY ?nidId ?damName ?countyName ?stateName
 HAVING (COUNT(DISTINCT ?ev) >= 2)
@@ -29,13 +30,14 @@ LIMIT 200""",
         "sparql": f"""
 SELECT ?nidId ?damName ?lastInspection (MAX(?declDate) AS ?latestFloodDeclaration) (COUNT(DISTINCT ?d) AS ?declarationsAfter)
 WHERE {{
-  ?dam a dh:Dam ; dh:nidId ?nidId ; dh:damName ?damName ;
+  ?dam a dh:Dam ; dh:nidId ?nidId ;
        dh:lastInspectionDate ?lastInspection ; dh:locatedInCounty ?c .
   #STATE#
   ?d a dh:DisasterDeclaration ; dh:declaredForCounty ?c ;
      dh:hasHazardType ?ht ; dh:declarationDate ?declDate .
   {FLOOD}
   FILTER (?declDate > ?lastInspection)
+  OPTIONAL {{ ?dam dh:damName ?damName }}
 }}
 GROUP BY ?nidId ?damName ?lastInspection
 ORDER BY ?lastInspection
@@ -66,12 +68,13 @@ ORDER BY DESC(?avgFloodEventsPerCounty)""",
         "sparql": """
 SELECT ?nidId ?damName ?countyName ?stateName ?declID ?declDate
 WHERE {
-  ?dam a dh:Dam ; dh:nidId ?nidId ; dh:damName ?damName ;
+  ?dam a dh:Dam ; dh:nidId ?nidId ;
        dh:hasEAPStatus dh:eap_No ; dh:locatedInCounty ?c .
   ?c dh:countyName ?countyName ; dh:inState ?st .  ?st dh:stateName ?stateName .
   #STATE#
   ?d dh:declaredForCounty ?c ; dh:hasHazardType dh:hazardType_damLeveeBreak ;
      dh:declarationID ?declID ; dh:declarationDate ?declDate .
+  OPTIONAL { ?dam dh:damName ?damName }
 }
 ORDER BY ?stateName ?countyName ?declDate
 LIMIT 200""",
@@ -116,5 +119,5 @@ def preset_query(question_id, state=None):
         raise KeyError(question_id)
     if state and not re.fullmatch(r"\d{2}", str(state)):
         raise ValueError("state must be a 2-digit FIPS code")
-    restriction = f"?c dh:inState dh:state_{state} ." if state else ""
+    restriction = f'?c dh:inState ?stf . ?stf dh:stateFipsCode "{state}" .' if state else ""
     return PFX + PRESETS[question_id]["sparql"].replace("#STATE#", restriction)

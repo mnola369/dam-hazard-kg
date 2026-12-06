@@ -61,11 +61,12 @@ def build_query(state=None, county=None, hazard_potential=None, condition=None, 
 
     filter_block = "\n".join("  " + f for f in filters)
     return PFX + f"""
-SELECT ?nidId ?damName ?countyName ?stateName ?hazardPotential ?condition ?lastInspection
+SELECT ?nidId ?damName ?fips ?countyName ?stateName ?hazardPotential ?condition ?lastInspection
        (COUNT(DISTINCT ?d) AS ?declarations) (MAX(?dd) AS ?latestDeclaration)
 WHERE {{
   ?dam a dh:Dam ; dh:nidId ?nidId ; dh:locatedInCounty ?c .
-  ?c dh:countyName ?countyName ; dh:inState ?st . ?st dh:stateName ?stateName .
+  ?c dh:fipsCode ?fips ; dh:countyName ?countyName ; dh:inState ?st .
+  ?st dh:stateName ?stateName .
 {filter_block}
   OPTIONAL {{ ?dam dh:damName ?damName }}
   OPTIONAL {{ ?dam dh:hasHazardPotential ?hp . BIND (STRAFTER(STR(?hp), "hazardPotential_") AS ?hazardPotential) }}
@@ -74,7 +75,7 @@ WHERE {{
   OPTIONAL {{ ?d a dh:DisasterDeclaration ; dh:declaredForCounty ?c ; dh:hasHazardType ?ht ; dh:declarationDate ?dd .
              VALUES ?ht {{ {values} }} {since} }}
 }}
-GROUP BY ?nidId ?damName ?countyName ?stateName ?hazardPotential ?condition ?lastInspection
+GROUP BY ?nidId ?damName ?fips ?countyName ?stateName ?hazardPotential ?condition ?lastInspection
 ORDER BY DESC(?declarations) ?nidId
 LIMIT {limit} OFFSET {offset}
 """

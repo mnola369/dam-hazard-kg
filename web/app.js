@@ -2,6 +2,8 @@ const API = "http://localhost:5001";
 
 let currentQuery = "";
 let currentParams = new URLSearchParams();
+const PAGE_SIZE = 200;
+let currentPage = 1;
 
 // ============================================================
 // DOM ELEMENTS
@@ -30,6 +32,11 @@ const queryPanel = document.getElementById("query-panel");
 const queryText = document.getElementById("query-text");
 const showQueryButton = document.getElementById("show-query");
 
+const pagination = document.getElementById("pagination");
+const previousPageButton = document.getElementById("previous-page");
+const nextPageButton = document.getElementById("next-page");
+const pageNumber = document.getElementById("page-number");
+
 const countyPanel = document.getElementById("county-panel");
 const countyOverlay = document.getElementById("county-overlay");
 const countyTitle = document.getElementById("county-title");
@@ -38,7 +45,7 @@ const countyContent = document.getElementById("county-content");
 
 
 // ============================================================
-// GENERAL HELPERS
+// DISPLAY HELPERS
 // ============================================================
 
 function escapeHtml(value) {
@@ -56,14 +63,116 @@ function escapeHtml(value) {
 
 
 function prettyName(value) {
+    if (value === null || value === undefined || value === "") {
+        return "—";
+    }
+
+    const text = String(value);
+
+    /*
+     * Friendly labels for ontology/API identifiers.
+     * The underlying values sent to the API do not change.
+     */
+    const labels = {
+        notrated: "Not rated",
+        NotRated: "Not rated",
+
+        notavailable: "Not available",
+        NotAvailable: "Not available",
+
+        notrequired: "Not required",
+        NotRequired: "Not required",
+
+        flashFlood: "Flash flood",
+        heavyRain: "Heavy rain",
+        debrisFlow: "Debris flow",
+        damLeveeBreak: "Dam/levee break",
+        severeStorm: "Severe storm",
+        winterStorm: "Winter storm",
+
+        nidId: "Dam ID",
+        damName: "Dam name",
+        fips: "County FIPS",
+        countyName: "County",
+        stateName: "State",
+        hazardPotential: "Hazard potential",
+        lastInspection: "Last inspection",
+        declarations: "Matching declarations in county",
+        latestDeclaration: "Latest matching declaration",
+        declarationDate: "Declaration date",
+        declDate: "Declaration date",
+        declID: "Declaration ID",
+        declarationID: "Declaration ID"
+    };
+
+    if (labels[text]) {
+        return labels[text];
+    }
+
+    return text
+        .replace(/([a-z])([A-Z])/g, "$1 $2")
+        .replaceAll("_", " ")
+        .replace(/\b\w/g, char => char.toUpperCase());
+}
+
+
+function formatDate(value) {
     if (!value) {
         return "—";
     }
 
-    return String(value)
-        .replace(/([a-z])([A-Z])/g, "$1 $2")
-        .replaceAll("_", " ")
-        .replace(/\b\w/g, char => char.toUpperCase());
+    const text = String(value);
+
+    /*
+     * RDF dates commonly arrive as:
+     * 2019-04-17T00:00:00
+     *
+     * Only the calendar date is useful in the UI.
+     */
+    const match = text.match(/^(\d{4}-\d{2}-\d{2})T/);
+
+    if (match) {
+        return match[1];
+    }
+
+    return text;
+}
+
+
+function isDateColumn(column) {
+    const name = String(column).toLowerCase();
+
+    return (
+        name.includes("date") ||
+        name.includes("inspection") ||
+        name.includes("latest")
+    );
+}
+
+
+function displayValue(column, value) {
+    if (value === null || value === undefined || value === "") {
+        return "—";
+    }
+
+    if (isDateColumn(column)) {
+        return formatDate(value);
+    }
+
+    /*
+     * These result fields contain controlled-vocabulary names
+     * and should be displayed using friendly labels.
+     */
+    if (
+        column === "hazardPotential" ||
+        column === "condition" ||
+        column === "eap" ||
+        column === "hazardType"
+    ) {
+        return prettyName(value);
+    }
+
+    return String(value);
 }
 
 
@@ -78,6 +187,10 @@ function hideMessage() {
     messageBox.textContent = "";
 }
 
+
+// ============================================================
+// API
+// ============================================================
 
 async function apiFetch(path) {
     const response = await fetch(`${API}${path}`);
@@ -112,6 +225,7 @@ async function checkHealth() {
 
         statusEl.textContent = "Server connected";
         statusEl.className = "status status-ok";
+
     } catch {
         statusEl.textContent = "Server unavailable";
         statusEl.className = "status status-error";
@@ -139,7 +253,7 @@ async function loadMeta() {
     try {
         const data = await apiFetch("/api/meta");
 
-        // State options
+        // States
         (data.states || []).forEach(state => {
             const option = document.createElement("option");
 
@@ -149,7 +263,7 @@ async function loadMeta() {
             stateFilter.appendChild(option);
         });
 
-        // Other filters
+        // Controlled vocabulary filters
         addOptions(
             hazardPotentialFilter,
             data.filters?.hazard_potential || []
@@ -170,7 +284,7 @@ async function loadMeta() {
             data.filters?.hazard || []
         );
 
-        // KG statistics
+        // Knowledge graph statistics
         const counts = data.counts || {};
 
         document.getElementById("kg-counts").textContent =
@@ -226,7 +340,7 @@ async function loadQuestions() {
 
 
 // ============================================================
-// BUILD FILTER PARAMETERS
+// FILTER PARAMETERS
 // ============================================================
 
 function getFilterParams() {
@@ -283,22 +397,17 @@ function getFilterParams() {
 // MAIN DAM SEARCH
 // ============================================================
 
-async function searchDams() {
+async function searchDams(page = 1) {
     hideMessage();
-
-    /*
-     * IMPORTANT PERFORMANCE RULE
-     *
-     * An unfiltered search over every dam takes considerably
-     * longer than a state/county search. Require a geographic
-     * filter before sending the request.
-     */
 
     if (!stateFilter.value && !countyFilter.value.trim()) {
         resultsTitle.textContent = "Dam Results";
+        resultsSummary.classList.remove("hidden");
 
         resultsSummary.textContent =
             "Select a state or enter a county FIPS code to search.";
+
+        pagination.classList.add("hidden");
 
         showMessage(
             "Please select a state or enter a county FIPS code before searching.",
@@ -308,15 +417,16 @@ async function searchDams() {
         return;
     }
 
-    // County FIPS must contain exactly five digits.
     if (
         countyFilter.value.trim() &&
         !/^\d{5}$/.test(countyFilter.value.trim())
     ) {
-        resultsTitle.textContent = "Dam Results";
+        resultsSummary.classList.remove("hidden");
 
         resultsSummary.textContent =
             "Enter a valid 5-digit county FIPS code.";
+
+        pagination.classList.add("hidden");
 
         showMessage(
             "County FIPS must contain exactly 5 digits.",
@@ -326,18 +436,38 @@ async function searchDams() {
         return;
     }
 
+    currentPage = page;
+
     resultsTitle.textContent = "Dam Results";
-    resultsSummary.textContent = "Querying the knowledge graph...";
+
+    // Normal searches use the pagination controls instead
+    // of a result-count sentence below the heading.
+    resultsSummary.classList.add("hidden");
+
+    pagination.classList.remove("hidden");
+
+    pageNumber.textContent = `Page ${currentPage}`;
+
+    previousPageButton.disabled =
+        currentPage === 1;
+
+    nextPageButton.disabled = true;
 
     resultsBody.innerHTML = `
         <tr>
-            <td colspan="9" class="empty-state">
+            <td colspan="10" class="empty-state">
                 Loading...
             </td>
         </tr>
     `;
 
     currentParams = getFilterParams();
+
+    currentParams.set("limit", PAGE_SIZE);
+    currentParams.set(
+        "offset",
+        (currentPage - 1) * PAGE_SIZE
+    );
 
     try {
         const data = await apiFetch(
@@ -348,26 +478,41 @@ async function searchDams() {
 
         updateQueryButton();
 
+        const rows = data.rows || [];
+
         renderResults(
             data.columns || [],
-            data.rows || []
+            rows
         );
 
-        const count = (data.rows || []).length;
+        /*
+         * If fewer than PAGE_SIZE rows came back,
+         * there cannot be another full page.
+         */
+        nextPageButton.disabled =
+            rows.length < PAGE_SIZE;
 
-        resultsSummary.textContent =
-            `${count} dam${count === 1 ? "" : "s"} returned.`;
+        /*
+         * If the requested page unexpectedly contains
+         * no rows, disable Next.
+         */
+        if (rows.length === 0) {
+            nextPageButton.disabled = true;
+        }
 
     } catch (error) {
+        pagination.classList.add("hidden");
+
+        resultsSummary.classList.remove("hidden");
+        resultsSummary.textContent = "Search failed.";
+
         resultsBody.innerHTML = `
             <tr>
-                <td colspan="9" class="empty-state">
+                <td colspan="10" class="empty-state">
                     No results available.
                 </td>
             </tr>
         `;
-
-        resultsSummary.textContent = "Search failed.";
 
         showMessage(
             error.message,
@@ -378,18 +523,20 @@ async function searchDams() {
 
 
 // ============================================================
-// PRESET QUESTION
+// PRESET QUESTIONS
 // ============================================================
 
 async function runPresetQuestion(id) {
     hideMessage();
+    pagination.classList.add("hidden");
+    resultsSummary.classList.remove("hidden");
 
     resultsTitle.textContent = "Preset Question";
     resultsSummary.textContent = "Running semantic query...";
 
     resultsBody.innerHTML = `
         <tr>
-            <td colspan="9" class="empty-state">
+            <td colspan="10" class="empty-state">
                 Loading...
             </td>
         </tr>
@@ -399,8 +546,8 @@ async function runPresetQuestion(id) {
         `/api/questions/${encodeURIComponent(id)}`;
 
     /*
-     * State is optional for preset questions.
-     * If a state has been selected, send it to the backend.
+     * Preset questions can run across all states.
+     * If a state is selected, the backend applies it.
      */
     if (stateFilter.value) {
         path +=
@@ -424,15 +571,24 @@ async function runPresetQuestion(id) {
 
         const count = (data.rows || []).length;
 
+        const selectedState =
+            stateFilter.options[stateFilter.selectedIndex];
+
+        const appliedTo =
+            stateFilter.value && selectedState
+                ? selectedState.textContent
+                : "All states";
+
         resultsSummary.textContent =
-            `${count} result${count === 1 ? "" : "s"} returned.`;
+            `${count} result${count === 1 ? "" : "s"} shown · ` +
+            `Applied to: ${appliedTo}`;
 
     } catch (error) {
         resultsSummary.textContent = "Query failed.";
 
         resultsBody.innerHTML = `
             <tr>
-                <td colspan="9" class="empty-state">
+                <td colspan="10" class="empty-state">
                     The query could not be completed.
                 </td>
             </tr>
@@ -469,7 +625,7 @@ function renderResults(columns, rows) {
         return;
     }
 
-    // Create table headers dynamically.
+    // Generate headers from the SPARQL result variables.
     columns.forEach(column => {
         const th = document.createElement("th");
 
@@ -493,7 +649,6 @@ function renderResults(columns, rows) {
         return;
     }
 
-    // Create result rows.
     rows.forEach(row => {
         const tr = document.createElement("tr");
 
@@ -502,21 +657,16 @@ function renderResults(columns, rows) {
         columns.forEach(column => {
             const td = document.createElement("td");
 
-            const value = row[column];
-
             td.textContent =
-                value === null ||
-                value === undefined ||
-                value === ""
-                    ? "—"
-                    : value;
+                displayValue(column, row[column]);
 
             tr.appendChild(td);
         });
 
         /*
-         * Try to find the county FIPS in the result.
-         * Different queries can return different column names.
+         * The main dam endpoint now returns the county FIPS.
+         * This lets the frontend call /api/county/<fips>
+         * when the user selects a dam.
          */
         const fips =
             row.fips ||
@@ -544,9 +694,8 @@ function extractCountyFips(row) {
     }
 
     /*
-     * Look for any value that is exactly five digits.
-     * This is a fallback for preset queries that return FIPS
-     * using a different variable name.
+     * Fallback for preset queries that may expose a
+     * five-digit FIPS under a different variable name.
      */
     for (const value of Object.values(row)) {
         const text = String(value ?? "");
@@ -561,7 +710,7 @@ function extractCountyFips(row) {
 
 
 // ============================================================
-// COUNTY DETAIL PANEL
+// COUNTY DETAILS
 // ============================================================
 
 async function openCounty(fips) {
@@ -599,8 +748,8 @@ async function openCounty(fips) {
         ) {
             countyContent.innerHTML = `
                 <p class="muted">
-                    No disaster declarations are linked
-                    to this county.
+                    No historical disaster declarations are
+                    linked to this county.
                 </p>
             `;
 
@@ -624,6 +773,11 @@ async function openCounty(fips) {
                         declaration.declID ||
                         "Disaster Declaration";
 
+                    const date =
+                        declaration.date
+                            ? formatDate(declaration.date)
+                            : "";
+
                     return `
                         <article class="declaration-card">
 
@@ -637,10 +791,8 @@ async function openCounty(fips) {
                                 )}
 
                                 ${
-                                    declaration.date
-                                        ? ` · ${escapeHtml(
-                                            declaration.date
-                                        )}`
+                                    date
+                                        ? ` · ${escapeHtml(date)}`
                                         : ""
                                 }
                             </div>
@@ -706,12 +858,9 @@ function toggleQuery() {
 
 function exportCsv() {
     /*
-     * Use the same filters as the current search.
-     *
-     * Also require state/county here so the export does not
-     * accidentally execute the expensive unfiltered query.
+     * Avoid accidentally executing the expensive
+     * all-dams query during export.
      */
-
     if (!stateFilter.value && !countyFilter.value.trim()) {
         showMessage(
             "Please select a state or enter a county FIPS code before exporting.",
@@ -773,28 +922,30 @@ function clearFilters() {
     resultsTitle.textContent =
         "Dam Results";
 
+    resultsSummary.classList.remove("hidden");
+    pagination.classList.add("hidden");
+    currentPage = 1;
+    
     resultsSummary.textContent =
         "Select a state or enter a county FIPS code to search.";
 
-    /*
-     * Restore the original table headers.
-     */
     resultsHead.innerHTML = `
         <th>Dam ID</th>
         <th>Dam Name</th>
+        <th>County FIPS</th>
         <th>County</th>
         <th>State</th>
         <th>Hazard Potential</th>
         <th>Condition</th>
         <th>Last Inspection</th>
-        <th>Declarations</th>
-        <th>Latest Declaration</th>
+        <th>Matching declarations in county</th>
+        <th>Latest matching declaration</th>
     `;
 
     resultsBody.innerHTML = `
         <tr>
             <td
-                colspan="9"
+                colspan="10"
                 class="empty-state"
             >
                 Select a state or county to begin.
@@ -812,7 +963,7 @@ document
     .getElementById("apply-filters")
     .addEventListener(
         "click",
-        searchDams
+        () => searchDams(1)
     );
 
 
@@ -865,7 +1016,7 @@ countyOverlay.addEventListener(
 );
 
 
-// Only allow numbers in the County FIPS field.
+// County FIPS accepts digits only.
 countyFilter.addEventListener(
     "input",
     () => {
@@ -877,12 +1028,12 @@ countyFilter.addEventListener(
 );
 
 
-// Press Enter from the county field to search.
+// Enter from the county field runs the search.
 countyFilter.addEventListener(
     "keydown",
     event => {
         if (event.key === "Enter") {
-            searchDams();
+            searchDams(1);
         }
     }
 );
@@ -898,6 +1049,22 @@ document.addEventListener(
     }
 );
 
+previousPageButton.addEventListener(
+    "click",
+    () => {
+        if (currentPage > 1) {
+            searchDams(currentPage - 1);
+        }
+    }
+);
+
+
+nextPageButton.addEventListener(
+    "click",
+    () => {
+        searchDams(currentPage + 1);
+    }
+);
 
 // ============================================================
 // STARTUP
@@ -905,19 +1072,16 @@ document.addEventListener(
 
 async function initialize() {
     /*
-     * Do NOT automatically run /api/dams here.
-     *
-     * The user must select a state or county first because an
-     * unfiltered query across all dams is significantly slower.
+     * Do not automatically query all dams.
+     * The user first selects a state or county.
      */
-
     resultsSummary.textContent =
         "Select a state or enter a county FIPS code to search.";
 
     resultsBody.innerHTML = `
         <tr>
             <td
-                colspan="9"
+                colspan="10"
                 class="empty-state"
             >
                 Select a state or county to begin.

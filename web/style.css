@@ -42,6 +42,14 @@ body {
 .site-header p {
     margin: 0;
     opacity: 0.85;
+    .exposure-notice {
+    margin-top: 10px !important;
+    padding: 7px 10px;
+    border-left: 3px solid rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.95 !important;
+    }
 }
 
 .status {
@@ -282,6 +290,28 @@ tbody tr.result-row:hover {
     text-align: center;
     padding: 45px 15px;
     color: var(--muted);
+}
+
+/* Pagination */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.pagination span {
+    min-width: 65px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 /* Messages */

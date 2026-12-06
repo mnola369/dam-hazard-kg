@@ -18,6 +18,10 @@
             Explore U.S. dams and historical disaster declarations
             through an integrated knowledge graph.
         </p>
+        <p class="exposure-notice">
+        Declarations show historical county-level exposure,
+        not individual dam risk or damage.
+        </p>
     </div>
 
     <div id="server-status" class="status status-loading">
@@ -181,7 +185,7 @@
                             <th>Hazard Potential</th>
                             <th>Condition</th>
                             <th>Last Inspection</th>
-                            <th>Declarations</th>
+                            <th>Matching declarations in county</th>
                             <th>Latest Declaration</th>
                         </tr>
                     </thead>
@@ -196,6 +200,25 @@
 
                 </table>
 
+            </div>
+            <div id="pagination" class="pagination hidden">
+                <button
+                    id="previous-page"
+                    class="secondary-button"
+                    type="button"
+                >
+                    Previous
+                </button>
+
+                <span id="page-number">Page 1</span>
+
+                <button
+                    id="next-page"
+                    class="secondary-button"
+                    type="button"
+                >
+                    Next
+                </button>
             </div>
 
         </section>

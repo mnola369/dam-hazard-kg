@@ -1,0 +1,15 @@
+request,path,status,result_rows,bytes,cold_ms,median_ms,min_ms,max_ms
+"q1 high hazard dams, many flash floods",/api/questions/q1,200,200,36277,2159,1898,1866,2159
+q2 inspected before a flood declaration,/api/questions/q2,200,200,42652,2610,2422,2340,2610
+q3 condition and flood events,/api/questions/q3,200,4,1618,2345,2319,2293,2347
+"q4 no emergency plan, dam failure",/api/questions/q4,200,110,25045,240,240,238,248
+q5 counties to prioritise,/api/questions/q5,200,200,34434,572,571,568,575
+q6 hazard types in counties with dams,/api/questions/q6,200,13,2036,4892,4796,4777,4892
+filter: no filter (first 200 dams),/api/dams,200,200,67495,10446,10407,10373,10446
+filter: Arizona,/api/dams?state=04,200,200,67840,57,57,56,64
+"filter: high hazard, no emergency plan",/api/dams?hazard_potential=high&eap=no,200,200,67393,293,287,283,293
+"filter: Texas, high hazard, poor condition",/api/dams?state=48&hazard_potential=high&condition=poor,200,105,35848,34,33,30,35
+"filter: Oklahoma, flood and flash flood since 2015","/api/dams?state=40&hazard=flood,flashFlood&since=2015",200,200,68931,542,542,531,548
+"county panel (Muskogee, OK)",/api/county/40101,200,,6942,13,9,8,13
+CSV export (Arizona),/api/dams.csv?state=04,200,390,40563,60,60,59,62
+meta (filter values and counts),/api/meta,200,,4169,5,3,2,5

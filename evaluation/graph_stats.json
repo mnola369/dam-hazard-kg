@@ -1,0 +1,89 @@
+{
+  "counts": {
+    "Total triples": 1703020,
+    "Dams": 92692,
+    "Counties": 3235,
+    "States": 57,
+    "Disaster declarations": 4852,
+    "Hazard events": 75275,
+    "Dam to county links": 92485,
+    "Declaration to county links": 62607,
+    "Event to county links": 75275,
+    "Declarations with at least one hazard label": 4852,
+    "Dams with a county link": 92485,
+    "Dams with no county link": 207,
+    "Declarations with no county link": 587,
+    "Counties with at least one dam": 3042,
+    "Counties with at least one declaration": 3231,
+    "Dangling dam links (county missing)": 0,
+    "Dangling declaration links (county missing)": 0
+  },
+  "breakdowns": {
+    "Instances per class": {
+      "Dam": 92692,
+      "FlashFloodEvent": 35628,
+      "FloodEvent": 25615,
+      "HeavyRainEvent": 12793,
+      "DisasterDeclaration": 4852,
+      "County": 3235,
+      "DebrisFlowEvent": 1239,
+      "State": 57,
+      "HazardType": 13,
+      "ConditionRating": 6,
+      "HazardPotential": 4,
+      "DeclarationProgram": 3,
+      "EAPStatus": 3
+    },
+    "Dams by hazard potential": {
+      "Low": 60242,
+      "High": 17037,
+      "Significant": 11349,
+      "Undetermined": 4064
+    },
+    "Dams by emergency action plan": {
+      "NotRequired": 57835,
+      "Yes": 19934,
+      "No": 14829
+    },
+    "Dams by condition rating": {
+      "NotRated": 36627,
+      "Satisfactory": 12906,
+      "Fair": 12681,
+      "Poor": 7889,
+      "NotAvailable": 3532,
+      "Unsatisfactory": 1134
+    },
+    "Declarations by hazard type": {
+      "flood": 1690,
+      "fire": 1586,
+      "severeStorm": 1495,
+      "tornado": 603,
+      "hurricane": 582,
+      "winterStorm": 490,
+      "other": 239,
+      "debrisFlow": 236,
+      "heavyRain": 155,
+      "drought": 43,
+      "earthquake": 37,
+      "flashFlood": 24,
+      "damLeveeBreak": 12
+    },
+    "Declarations by program": {
+      "DR": 2759,
+      "FM": 1489,
+      "EM": 604
+    },
+    "Events by class": {
+      "FlashFloodEvent": 35628,
+      "FloodEvent": 25615,
+      "HeavyRainEvent": 12793,
+      "DebrisFlowEvent": 1239
+    }
+  },
+  "derived": {
+    "Dams with a county link (%)": 99.78,
+    "Declarations with a hazard label (%)": 100.0,
+    "Average declarations per county": 19.35,
+    "Average dams per county": 28.59
+  }
+}

@@ -1,0 +1,51 @@
+# q6.rq  --  additional query (hazard profile)
+# Which hazard types recur in counties that contain dams, and how often?
+#
+# Sources joined:
+#   NID (USACE)       -- Dam, locatedInCounty
+#   Census            -- County (the FIPS join key)
+#   KWG Hazards       -- DisasterDeclaration, declaredForCounty
+#   LLM classifier  -- hasHazardType, recovered from declaration title text
+#
+# Why integration is needed: the entire result column is classifier output.
+# KWG records no hazard type on declarations, so before the LLM step this
+# query would return nothing. It is the clearest demonstration that the
+# knowledge-engineering task populates the graph rather than merely
+# annotating it.
+#
+# This query was written after the graph was populated, to test whether it
+# supports questions it was not designed around.
+#
+# Result: 13 rows, one per member of the HazardType vocabulary. All thirteen
+# appear and none is unused; a member with no instances would indicate a
+# label defined but never warranted by the data. Reported in the
+# Querying section.
+#
+# Three readings drawn out in the paper:
+#
+#  * The two columns measure different things. hurricane spans 2,995 counties
+#    on 461 declarations, because a hurricane declaration designates many
+#    counties at once; fire covers 919 counties on 1,299 declarations,
+#    because each is a separate event.
+#
+#  * damLeveeBreak shows 11 declarations here against 12 when dams are not
+#    required, because one such declaration was issued for a county holding
+#    no NID dam.
+#
+#  * flashFlood appears on only 24 declarations although the graph holds
+#    35,628 NOAA flash flood events. NOAA records meteorological events;
+#    FEMA records administrative responses to them.
+
+PREFIX dh:  <http://www.semanticweb.org/damhazardkg/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?hazardType
+       (COUNT(DISTINCT ?d) AS ?declarations)
+       (COUNT(DISTINCT ?c) AS ?countiesWithDams)
+WHERE {
+  ?dam a dh:Dam ; dh:locatedInCounty ?c .
+  ?d a dh:DisasterDeclaration ; dh:declaredForCounty ?c ; dh:hasHazardType ?ht .
+  BIND (STRAFTER(STR(?ht), "hazardType_") AS ?hazardType)
+}
+GROUP BY ?hazardType
+ORDER BY DESC(?declarations)

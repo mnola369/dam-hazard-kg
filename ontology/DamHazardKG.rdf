@@ -1,0 +1,851 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/damhazardkg/ontology#"
+     xml:base="http://www.semanticweb.org/damhazardkg/ontology"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/damhazardkg/ontology"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#closeMatch -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch"/>
+    
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#exactMatch -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#exactMatch"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#affectedCounty -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#affectedCounty">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardEvent"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#County"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#declaredForCounty -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#declaredForCounty">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DisasterDeclaration"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#County"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hasConditionRating -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hasConditionRating">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#ConditionRating"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hasDeclarationProgram -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hasDeclarationProgram">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DisasterDeclaration"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DeclarationProgram"/>
+        <rdfs:comment>Links a disaster declaration to its FEMA program code.</rdfs:comment>
+        <rdfs:label>has declaration program</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hasEAPStatus -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hasEAPStatus">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#EAPStatus"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hasHazardPotential -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hasHazardPotential">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardPotential"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hasHazardType -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hasHazardType">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DisasterDeclaration"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#inState -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#inState">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#County"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#State"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#locatedInCounty -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#locatedInCounty">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#County"/>
+        <rdfs:comment>Optional for Dam because some NID records have missing or unmatched county information; no county is inferred or guessed for those records.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#countyName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#countyName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#County"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#damHeightFeet -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#damHeightFeet">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#damName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#damName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#declarationDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#declarationDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DisasterDeclaration"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#declarationID -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#declarationID">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DisasterDeclaration"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#declarationTitle -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#declarationTitle">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DisasterDeclaration"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#designatedArea -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#designatedArea">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DisasterDeclaration"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#disasterNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#disasterNumber">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DisasterDeclaration"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#eventDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#eventDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardEvent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#eventYear -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#eventYear">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardEvent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#fipsCode -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#fipsCode">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#County"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#isAssociatedStructure -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#isAssociatedStructure">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:comment>Boolean flag indicating whether the NID record represents an associated structure.</rdfs:comment>
+        <rdfs:label>is associated structure</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#kwgEventId -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#kwgEventId">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardEvent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#lastInspectionDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#lastInspectionDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#latitude -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#latitude">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#longitude -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#longitude">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#maxStorageAcreFeet -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#maxStorageAcreFeet">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#nidId -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#nidId">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#otherStructureId -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#otherStructureId">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>NID identifier for an associated structure when present in the source data.</rdfs:comment>
+        <rdfs:label>other structure ID</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#stateAbbreviation -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#stateAbbreviation">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#State"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Two-letter U.S. postal/state abbreviation from the Census county reference data.</rdfs:comment>
+        <rdfs:label>state abbreviation</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#stateFipsCode -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#stateFipsCode">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#State"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Two-digit Census state FIPS code, stored as text to preserve leading zeros.</rdfs:comment>
+        <rdfs:label>state FIPS code</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#stateName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#stateName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#State"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#yearCompleted -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/damhazardkg/ontology#yearCompleted">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#ConditionRating -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#ConditionRating">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_Fair"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_NotAvailable"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_NotRated"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_Poor"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_Satisfactory"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_Unsatisfactory"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DeclarationProgram"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#EAPStatus"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardPotential"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#County -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#County">
+        <rdfs:subClassOf rdf:resource="https://schema.org/AdministrativeArea"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#Dam"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#Dam -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#Dam">
+        <rdfs:subClassOf rdf:resource="https://schema.org/Place"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DisasterDeclaration"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardEvent"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#State"/>
+        <skos:exactMatch rdf:resource="http://www.wikidata.org/entity/Q12323"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#DebrisFlowEvent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#DebrisFlowEvent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardEvent"/>
+        <skos:closeMatch rdf:resource="http://stko-kwg.geog.ucsb.edu/lod/ontology/NOAA_DebrisFlowEvent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#DeclarationProgram -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#DeclarationProgram">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#program_DR"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#program_EM"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#program_FM"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#EAPStatus"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardPotential"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+        <rdfs:comment>FEMA declaration program code represented as a closed vocabulary: DR, EM, or FM.</rdfs:comment>
+        <rdfs:label>declaration program</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#DisasterDeclaration -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#DisasterDeclaration">
+        <rdfs:subClassOf rdf:resource="https://schema.org/Event"/>
+        <skos:exactMatch rdf:resource="http://stko-kwg.geog.ucsb.edu/lod/ontology/Declaration"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#EAPStatus -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#EAPStatus">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#eap_No"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#eap_NotRequired"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#eap_Yes"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardPotential"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#FlashFloodEvent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#FlashFloodEvent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardEvent"/>
+        <skos:closeMatch rdf:resource="http://stko-kwg.geog.ucsb.edu/lod/ontology/NOAA_FlashFloodEvent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#FloodEvent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#FloodEvent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardEvent"/>
+        <skos:closeMatch rdf:resource="http://stko-kwg.geog.ucsb.edu/lod/ontology/NOAA_FloodEvent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#HazardEvent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#HazardEvent">
+        <rdfs:subClassOf rdf:resource="https://schema.org/Event"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#HazardPotential -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#HazardPotential">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_High"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_Low"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_Significant"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_Undetermined"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#HazardType -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#HazardType">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_damLeveeBreak"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_debrisFlow"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_drought"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_earthquake"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_fire"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_flashFlood"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_flood"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_heavyRain"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_hurricane"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_other"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_severeStorm"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_tornado"/>
+                    <rdf:Description rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_winterStorm"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#HeavyRainEvent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#HeavyRainEvent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardEvent"/>
+        <skos:closeMatch rdf:resource="http://stko-kwg.geog.ucsb.edu/lod/ontology/NOAA_HeavyRainEvent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#HurricaneEvent -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#HurricaneEvent">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardEvent"/>
+        <skos:closeMatch rdf:resource="http://stko-kwg.geog.ucsb.edu/lod/ontology/NOAA_HurricaneEvent"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#State -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/damhazardkg/ontology#State">
+        <rdfs:subClassOf rdf:resource="https://schema.org/AdministrativeArea"/>
+        <skos:exactMatch rdf:resource="http://www.wikidata.org/entity/Q35657"/>
+    </owl:Class>
+    
+
+
+    <!-- https://schema.org/AdministrativeArea -->
+
+    <owl:Class rdf:about="https://schema.org/AdministrativeArea"/>
+    
+
+
+    <!-- https://schema.org/Event -->
+
+    <owl:Class rdf:about="https://schema.org/Event"/>
+    
+
+
+    <!-- https://schema.org/Place -->
+
+    <owl:Class rdf:about="https://schema.org/Place"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#condition_Fair -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_Fair">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#ConditionRating"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#condition_NotAvailable -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_NotAvailable">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#ConditionRating"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#condition_NotRated -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_NotRated">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#ConditionRating"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#condition_Poor -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_Poor">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#ConditionRating"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#condition_Satisfactory -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_Satisfactory">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#ConditionRating"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#condition_Unsatisfactory -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#condition_Unsatisfactory">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#ConditionRating"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#eap_No -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#eap_No">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#EAPStatus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#eap_NotRequired -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#eap_NotRequired">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#EAPStatus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#eap_Yes -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#eap_Yes">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#EAPStatus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_High -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_High">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardPotential"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_Low -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_Low">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardPotential"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_Significant -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_Significant">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardPotential"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_Undetermined -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardPotential_Undetermined">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardPotential"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_damLeveeBreak -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_damLeveeBreak">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_debrisFlow -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_debrisFlow">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_drought -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_drought">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+        <rdfs:comment>Hazard type for drought declarations.</rdfs:comment>
+        <rdfs:label>drought</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_earthquake -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_earthquake">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+        <rdfs:comment>Hazard type for earthquake declarations.</rdfs:comment>
+        <rdfs:label>earthquake</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_fire -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_fire">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_flashFlood -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_flashFlood">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_flood -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_flood">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_heavyRain -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_heavyRain">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_hurricane -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_hurricane">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_other -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_other">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_severeStorm -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_severeStorm">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+        <rdfs:comment>Hazard type for severe storm declarations not represented by a more specific supported hazard label.</rdfs:comment>
+        <rdfs:label>severe storm</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_tornado -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_tornado">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#hazardType_winterStorm -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#hazardType_winterStorm">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#HazardType"/>
+        <rdfs:comment>Hazard type for winter storm declarations.</rdfs:comment>
+        <rdfs:label>winter storm</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#program_DR -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#program_DR">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DeclarationProgram"/>
+        <rdfs:comment>FEMA Major Disaster declaration program.</rdfs:comment>
+        <rdfs:label>DR</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#program_EM -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#program_EM">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DeclarationProgram"/>
+        <rdfs:comment>FEMA Emergency declaration program.</rdfs:comment>
+        <rdfs:label>EM</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/damhazardkg/ontology#program_FM -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/damhazardkg/ontology#program_FM">
+        <rdf:type rdf:resource="http://www.semanticweb.org/damhazardkg/ontology#DeclarationProgram"/>
+        <rdfs:comment>FEMA Fire Management declaration program.</rdfs:comment>
+        <rdfs:label>FM</rdfs:label>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

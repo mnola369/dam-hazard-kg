@@ -1,0 +1,31 @@
+method,label,precision,recall,f1,support
+LLM,flood,1.0,1.0,1.0,50
+LLM,flashFlood,1.0,1.0,1.0,10
+LLM,heavyRain,0.941,1.0,0.97,16
+LLM,hurricane,1.0,0.818,0.9,11
+LLM,tornado,1.0,1.0,1.0,18
+LLM,severeStorm,1.0,0.854,0.921,41
+LLM,winterStorm,1.0,0.875,0.933,16
+LLM,fire,1.0,1.0,1.0,7
+LLM,debrisFlow,1.0,1.0,1.0,23
+LLM,damLeveeBreak,1.0,1.0,1.0,11
+LLM,earthquake,1.0,1.0,1.0,6
+LLM,drought,1.0,1.0,1.0,6
+LLM,other,1.0,0.889,0.941,9
+LLM,micro avg,0.995,0.951,0.973,224
+LLM,macro avg,0.995,0.957,0.974,224
+keyword,flood,0.877,1.0,0.935,50
+keyword,flashFlood,1.0,0.9,0.947,10
+keyword,heavyRain,1.0,1.0,1.0,16
+keyword,hurricane,1.0,0.727,0.842,11
+keyword,tornado,1.0,1.0,1.0,18
+keyword,severeStorm,1.0,0.927,0.962,41
+keyword,winterStorm,0.938,0.938,0.938,16
+keyword,fire,1.0,1.0,1.0,7
+keyword,debrisFlow,1.0,0.957,0.978,23
+keyword,damLeveeBreak,1.0,0.909,0.952,11
+keyword,earthquake,1.0,1.0,1.0,6
+keyword,drought,1.0,1.0,1.0,6
+keyword,other,0.875,0.778,0.824,9
+keyword,micro avg,0.959,0.946,0.953,224
+keyword,macro avg,0.976,0.933,0.952,224

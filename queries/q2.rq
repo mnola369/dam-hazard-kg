@@ -1,0 +1,46 @@
+# q2.rq  --  CQ2
+# Which dams were last inspected before a flood-related FEMA declaration was
+# issued for their county?
+#
+# Sources joined:
+#   NID (USACE)       -- Dam, nidId, damName, lastInspectionDate
+#   Census            -- County (the FIPS join key)
+#   KWG Hazards       -- DisasterDeclaration, declaredForCounty, declarationDate
+#   LLM classifier  -- hasHazardType, recovered from declaration title text
+#
+# Why integration is needed: three separate gaps have to be closed. The NID
+# holds the inspection date but no disaster history; KWG holds the declaration
+# date but no dam attributes; and KWG records no hazard type on declarations
+# at all, so "flood-related" does not exist in either source until the
+# classifier supplies it.
+#
+# "Flood-related" is defined here as a declaration carrying at least one of
+# hazardType_flood, hazardType_flashFlood or hazardType_heavyRain. This is a
+# project choice, stated in the paper, and changing it changes every flood
+# count in the results.
+#
+# Result: 18,455 NID records. Displayed rows capped at 200; true size from
+# counts.rq. Reported in the Querying section.
+#
+# Note: 64 records carry 1901-01-01 as a placeholder inspection date. It is a
+# well-formed xsd:dateTime, so it passes the comparison and sorts to the head
+# of the result. Discussed in the Challenges and Limitations section.
+
+PREFIX dh:  <http://www.semanticweb.org/damhazardkg/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?nidId ?damName ?lastInspection
+       (MAX(?declDate) AS ?latestFloodDeclaration)
+       (COUNT(DISTINCT ?d) AS ?declarationsAfter)
+WHERE {
+  ?dam a dh:Dam ; dh:nidId ?nidId ;
+       dh:lastInspectionDate ?lastInspection ; dh:locatedInCounty ?c .
+  ?d a dh:DisasterDeclaration ; dh:declaredForCounty ?c ;
+     dh:hasHazardType ?ht ; dh:declarationDate ?declDate .
+  VALUES ?ht { dh:hazardType_flood dh:hazardType_flashFlood dh:hazardType_heavyRain }
+  FILTER (?declDate > ?lastInspection)
+  OPTIONAL { ?dam dh:damName ?damName }
+}
+GROUP BY ?nidId ?damName ?lastInspection
+ORDER BY ?lastInspection
+LIMIT 200

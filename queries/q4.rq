@@ -1,0 +1,49 @@
+# q4.rq  --  CQ4
+# Which dams without an emergency action plan are in counties with a past
+# FEMA dam or levee failure declaration?
+#
+# Sources joined:
+#   NID (USACE)       -- Dam, nidId, damName, hasEAPStatus
+#   Census            -- County, countyName; State, stateName
+#   KWG Hazards       -- DisasterDeclaration, declarationID, declarationDate
+#   LLM classifier  -- hasHazardType, recovered from declaration title text
+#
+# Why integration is needed: KWG types declarations by programme (Major
+# Disaster, Emergency, Fire Management), never by hazard, and defines a
+# dam-or-levee-break declaration class that holds no instances. The hazard
+# type this query filters on does not exist in either source; it was recovered
+# from free text by the classifier described in the LLM-Assisted Knowledge-
+# Engineering section of the paper. Without it the question cannot be
+# expressed as a query at all.
+#
+# Result: 110 dam-declaration pairs, comprising 96 NID records across eight
+# counties and eight declarations, complete within the 200-row limit.
+# Declarations span 27 June 1972 (DR-342-CA) to 13 January 2024 (EM-3604-CT).
+# Reported in the Querying section.
+#
+# Two notes:
+#
+#  * The query matches eap_No and not eap_NotRequired. A missing plan where
+#    one is required is a planning gap; a missing plan where none is required
+#    is not. EAPStatus is modelled as a three-valued closed vocabulary rather
+#    than a boolean precisely so this query can tell them apart.
+#
+#  * The result includes EM-3381-CA, the 2017 near-failure of the emergency
+#    spillway at Oroville, titled "POTENTIAL FAILURE OF THE EMERGENCY SPILLWAY
+#    AT OROVILLE LAKE". No keyword rule built around "dam" or "levee" reaches
+#    that title, which is the clearest single case for the classifier.
+
+PREFIX dh:  <http://www.semanticweb.org/damhazardkg/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?nidId ?damName ?countyName ?stateName ?declID ?declDate
+WHERE {
+  ?dam a dh:Dam ; dh:nidId ?nidId ;
+       dh:hasEAPStatus dh:eap_No ; dh:locatedInCounty ?c .
+  ?c dh:countyName ?countyName ; dh:inState ?st .  ?st dh:stateName ?stateName .
+  ?d dh:declaredForCounty ?c ; dh:hasHazardType dh:hazardType_damLeveeBreak ;
+     dh:declarationID ?declID ; dh:declarationDate ?declDate .
+  OPTIONAL { ?dam dh:damName ?damName }
+}
+ORDER BY ?stateName ?countyName ?declDate
+LIMIT 200

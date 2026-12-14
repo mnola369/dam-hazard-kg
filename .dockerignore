@@ -1,0 +1,13 @@
+.git
+.gitignore
+.DS_Store
+
+DamHazardKG_full.ttl
+databases/
+apache-jena-fuseki-6.3.0.tar.gz
+
+__pycache__
+*.pyc
+*.pyo
+
+run/

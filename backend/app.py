@@ -5,7 +5,7 @@ import re
 import time
 
 import requests
-from flask import Flask, Response, jsonify, request
+from flask import Flask, Response, jsonify, request, send_from_directory
 
 from query_builder import (CONDITION, EAP, FLOOD_RELATED, HAZARD_POTENTIAL, HAZARD_TYPES,
                            PFX, build_query)
@@ -17,6 +17,9 @@ CSV_LIMIT = 1000
 
 app = Flask(__name__)
 
+WEB_DIR = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "..", "web")
+)
 
 class SparqlUnavailable(Exception):
     pass
@@ -60,6 +63,16 @@ def dam_filters():
 
 
 # ---------- endpoints ----------
+@app.get("/")
+def frontend():
+    return send_from_directory(WEB_DIR, "index.html")
+
+
+@app.get("/<path:path>")
+def frontend_files(path):
+    return send_from_directory(WEB_DIR, path)
+
+
 @app.get("/api/health")
 def health():
     return jsonify(status="ok")
@@ -169,4 +182,8 @@ ORDER BY DESC(?date)"""
 
 
 if __name__ == "__main__":
-    app.run(port=int(os.environ.get("PORT", "5001")), debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "5001")),
+        debug=False
+    )

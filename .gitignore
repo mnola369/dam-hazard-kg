@@ -1,2 +1,13 @@
+# Local knowledge graph / runtime files
+DamHazardKG_full.ttl
+apache-jena-fuseki-6.3.0.tar.gz
+apache-jena-fuseki-6.3.0/
+databases/
+run/
+
+# macOS
 .DS_Store
-.DS_Store
+
+# Python
+__pycache__/
+*.pyc

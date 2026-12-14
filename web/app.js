@@ -1,4 +1,4 @@
-const API = "http://localhost:5001";
+const API = "";
 
 let currentQuery = "";
 let currentParams = new URLSearchParams();

@@ -1,0 +1,52 @@
+# q3.rq  --  CQ3
+# Among dams that have a condition rating, do those rated poor or
+# unsatisfactory sit in counties with more flood events than those rated
+# satisfactory?
+#
+# Sources joined:
+#   NID (USACE)   -- Dam, hasConditionRating
+#   Census        -- County (the FIPS join key)
+#   KWG / NOAA    -- FloodEvent and FlashFloodEvent, affectedCounty
+#
+# Why integration is needed: the condition rating is an NID field and the
+# flood events are KWG records. Neither source can relate one to the other,
+# because neither holds both.
+#
+# Result: four rows. Satisfactory 12,897 dams / 34.76 mean events,
+# Unsatisfactory 1,132 / 29.67, Fair 12,673 / 29.54, Poor 7,883 / 25.85.
+# The expected relationship does not appear and the ordering is close to
+# inverted. Reported in the Querying section.
+#
+# Two notes on the computation:
+#
+#  * The OPTIONAL is required. A dam in a county with no recorded flood event
+#    must count as zero, not drop out; a plain triple pattern would exclude
+#    those dams and inflate every average.
+#
+#  * The inner SELECT groups by ?dam, so the outer AVG is an average per dam,
+#    not per county. The variable name says PerCounty for backward
+#    compatibility with the application; the paper's table caption states the
+#    correct reading. A county holding many dams therefore contributes its
+#    event count once per dam, which is the right weighting for a question
+#    asked about dams.
+#
+#  * NotRated and NotAvailable are excluded, as are the few rated dams with
+#    no county link, leaving 34,585 of the 92,692 records.
+
+PREFIX dh:  <http://www.semanticweb.org/damhazardkg/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?rating (COUNT(?dam) AS ?dams) (AVG(?nFlood) AS ?avgFloodEventsPerCounty)
+WHERE {
+  { SELECT ?dam ?rating (COUNT(DISTINCT ?ev) AS ?nFlood)
+    WHERE {
+      ?dam a dh:Dam ; dh:hasConditionRating ?rating ; dh:locatedInCounty ?c .
+      FILTER (?rating IN (dh:condition_Satisfactory, dh:condition_Fair,
+                          dh:condition_Poor, dh:condition_Unsatisfactory))
+      OPTIONAL { ?ev a ?evType ; dh:affectedCounty ?c .
+                 VALUES ?evType { dh:FloodEvent dh:FlashFloodEvent } }
+    }
+    GROUP BY ?dam ?rating }
+}
+GROUP BY ?rating
+ORDER BY DESC(?avgFloodEventsPerCounty)

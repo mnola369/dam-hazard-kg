@@ -1,0 +1,37 @@
+# q1.rq  --  CQ1
+# Which dams classed as high hazard potential are in counties with many
+# flash flood events in the last ten years of the KWG snapshot (2015-2024)?
+#
+# Sources joined:
+#   NID (USACE)   -- Dam, nidId, damName, hasHazardPotential
+#   Census        -- County, countyName; State, stateName
+#   KWG / NOAA    -- FlashFloodEvent, affectedCounty, eventYear
+#
+# Why integration is needed: the NID records a dam's hazard potential but no
+# hazard history; KWG records flash flood events by county FIPS code but
+# holds no dam attributes. Only the FIPS join lets a single query rank dams
+# by the flood activity of the county they sit in.
+#
+# Result: 14,879 NID records. The displayed rows are capped at 200; the true
+# size was obtained with the counting subselect in counts.rq. Reported in
+# the Querying section.
+#
+# Note: NOAA events are county-coded, so the event count is a property of the
+# county and is identical for every dam within it.
+
+PREFIX dh:  <http://www.semanticweb.org/damhazardkg/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?nidId ?damName ?countyName ?stateName (COUNT(DISTINCT ?ev) AS ?flashFloods)
+WHERE {
+  ?dam a dh:Dam ; dh:nidId ?nidId ;
+       dh:hasHazardPotential dh:hazardPotential_High ; dh:locatedInCounty ?c .
+  ?c dh:countyName ?countyName ; dh:inState ?st .  ?st dh:stateName ?stateName .
+  ?ev a dh:FlashFloodEvent ; dh:affectedCounty ?c ; dh:eventYear ?yr .
+  FILTER (?yr >= 2015 && ?yr <= 2024)
+  OPTIONAL { ?dam dh:damName ?damName }
+}
+GROUP BY ?nidId ?damName ?countyName ?stateName
+HAVING (COUNT(DISTINCT ?ev) >= 2)
+ORDER BY DESC(?flashFloods)
+LIMIT 200

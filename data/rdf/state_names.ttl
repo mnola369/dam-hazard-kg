@@ -1,0 +1,59 @@
+@prefix dh: <http://www.semanticweb.org/damhazardkg/ontology#> .
+
+dh:state_AK dh:stateName "Alaska" .
+dh:state_AL dh:stateName "Alabama" .
+dh:state_AR dh:stateName "Arkansas" .
+dh:state_AS dh:stateName "American Samoa" .
+dh:state_AZ dh:stateName "Arizona" .
+dh:state_CA dh:stateName "California" .
+dh:state_CO dh:stateName "Colorado" .
+dh:state_CT dh:stateName "Connecticut" .
+dh:state_DC dh:stateName "District of Columbia" .
+dh:state_DE dh:stateName "Delaware" .
+dh:state_FL dh:stateName "Florida" .
+dh:state_GA dh:stateName "Georgia" .
+dh:state_GU dh:stateName "Guam" .
+dh:state_HI dh:stateName "Hawaii" .
+dh:state_IA dh:stateName "Iowa" .
+dh:state_ID dh:stateName "Idaho" .
+dh:state_IL dh:stateName "Illinois" .
+dh:state_IN dh:stateName "Indiana" .
+dh:state_KS dh:stateName "Kansas" .
+dh:state_KY dh:stateName "Kentucky" .
+dh:state_LA dh:stateName "Louisiana" .
+dh:state_MA dh:stateName "Massachusetts" .
+dh:state_MD dh:stateName "Maryland" .
+dh:state_ME dh:stateName "Maine" .
+dh:state_MI dh:stateName "Michigan" .
+dh:state_MN dh:stateName "Minnesota" .
+dh:state_MO dh:stateName "Missouri" .
+dh:state_MP dh:stateName "Northern Mariana Islands" .
+dh:state_MS dh:stateName "Mississippi" .
+dh:state_MT dh:stateName "Montana" .
+dh:state_NC dh:stateName "North Carolina" .
+dh:state_ND dh:stateName "North Dakota" .
+dh:state_NE dh:stateName "Nebraska" .
+dh:state_NH dh:stateName "New Hampshire" .
+dh:state_NJ dh:stateName "New Jersey" .
+dh:state_NM dh:stateName "New Mexico" .
+dh:state_NV dh:stateName "Nevada" .
+dh:state_NY dh:stateName "New York" .
+dh:state_OH dh:stateName "Ohio" .
+dh:state_OK dh:stateName "Oklahoma" .
+dh:state_OR dh:stateName "Oregon" .
+dh:state_PA dh:stateName "Pennsylvania" .
+dh:state_PR dh:stateName "Puerto Rico" .
+dh:state_RI dh:stateName "Rhode Island" .
+dh:state_SC dh:stateName "South Carolina" .
+dh:state_SD dh:stateName "South Dakota" .
+dh:state_TN dh:stateName "Tennessee" .
+dh:state_TX dh:stateName "Texas" .
+dh:state_UM dh:stateName "U.S. Minor Outlying Islands" .
+dh:state_UT dh:stateName "Utah" .
+dh:state_VA dh:stateName "Virginia" .
+dh:state_VI dh:stateName "U.S. Virgin Islands" .
+dh:state_VT dh:stateName "Vermont" .
+dh:state_WA dh:stateName "Washington" .
+dh:state_WI dh:stateName "Wisconsin" .
+dh:state_WV dh:stateName "West Virginia" .
+dh:state_WY dh:stateName "Wyoming" .

@@ -1,0 +1,115 @@
+# counts.rq  --  true result sizes behind the figures in the Querying section
+#
+# Four of the six preset queries carry a LIMIT 200 for the user interface, so
+# the number of rows the application displays is not the size of the answer.
+# Each query below wraps the corresponding preset's core graph pattern in a
+# counting subselect, dropping the projection, ordering and limit, and
+# returns the real result size.
+#
+# These are the queries behind the figures 14,879 / 18,455 / 1,100 quoted in
+# the Querying section. The displayed row counts are between 1.1% and 18%
+# of them.
+#
+# Run each block separately; Fuseki executes one query at a time.
+
+
+# ---------------------------------------------------------------------------
+# C1 -- true result size of q1 (CQ1).   Expected: 14,879
+# ---------------------------------------------------------------------------
+
+PREFIX dh: <http://www.semanticweb.org/damhazardkg/ontology#>
+
+SELECT (COUNT(*) AS ?dams) WHERE {
+  SELECT ?nidId WHERE {
+    ?dam a dh:Dam ; dh:nidId ?nidId ;
+         dh:hasHazardPotential dh:hazardPotential_High ; dh:locatedInCounty ?c .
+    ?ev a dh:FlashFloodEvent ; dh:affectedCounty ?c ; dh:eventYear ?yr .
+    FILTER (?yr >= 2015 && ?yr <= 2024)
+  } GROUP BY ?nidId HAVING (COUNT(DISTINCT ?ev) >= 2)
+}
+
+
+# ---------------------------------------------------------------------------
+# C2 -- true result size of q2 (CQ2).   Expected: 18,455
+# ---------------------------------------------------------------------------
+
+PREFIX dh: <http://www.semanticweb.org/damhazardkg/ontology#>
+
+SELECT (COUNT(*) AS ?dams) WHERE {
+  SELECT ?nidId WHERE {
+    ?dam a dh:Dam ; dh:nidId ?nidId ;
+         dh:lastInspectionDate ?li ; dh:locatedInCounty ?c .
+    ?d a dh:DisasterDeclaration ; dh:declaredForCounty ?c ;
+       dh:hasHazardType ?ht ; dh:declarationDate ?dd .
+    VALUES ?ht { dh:hazardType_flood dh:hazardType_flashFlood dh:hazardType_heavyRain }
+    FILTER (?dd > ?li)
+  } GROUP BY ?nidId
+}
+
+
+# ---------------------------------------------------------------------------
+# C3 -- true result size of q5.   Expected: 1,100 counties
+# ---------------------------------------------------------------------------
+
+PREFIX dh: <http://www.semanticweb.org/damhazardkg/ontology#>
+
+SELECT (COUNT(*) AS ?counties) WHERE {
+  SELECT ?c WHERE {
+    ?dam a dh:Dam ; dh:hasEAPStatus dh:eap_No ;
+         dh:hasHazardPotential ?hp ; dh:locatedInCounty ?c .
+    FILTER (?hp IN (dh:hazardPotential_High, dh:hazardPotential_Significant))
+    ?d a dh:DisasterDeclaration ; dh:declaredForCounty ?c ; dh:hasHazardType ?ht .
+    VALUES ?ht { dh:hazardType_flood dh:hazardType_flashFlood dh:hazardType_heavyRain }
+  } GROUP BY ?c HAVING (COUNT(DISTINCT ?d) >= 2)
+}
+
+
+# ---------------------------------------------------------------------------
+# C4 -- all dam-or-levee-failure declarations, independently of dams.
+#       Expected: 12 declarations, 15 counties.
+#
+# This is the external validation cited in the Evaluation section. A direct
+# scan of the FEMA declaration corpus, carried out before any integration
+# work, identified twelve declarations attributable to dam or levee failure.
+# The graph returns the same twelve by a different route, through classifier
+# output and FIPS matching, which tests the classification, the join and the
+# graph construction together.
+#
+# Note: q6 reports 11 for damLeveeBreak because it requires the county to
+# contain a dam, and one of the twelve declarations names a county that holds
+# no NID dam.
+# ---------------------------------------------------------------------------
+
+PREFIX dh: <http://www.semanticweb.org/damhazardkg/ontology#>
+
+SELECT (COUNT(DISTINCT ?d) AS ?declarations) (COUNT(DISTINCT ?c) AS ?counties)
+WHERE {
+  ?d a dh:DisasterDeclaration ; dh:hasHazardType dh:hazardType_damLeveeBreak .
+  OPTIONAL { ?d dh:declaredForCounty ?c }
+}
+
+
+# ---------------------------------------------------------------------------
+# C5 -- hasHazardType triples asserted by the classifier.
+#       Expected: 7,192 across 4,852 declarations (1.48 per declaration)
+# ---------------------------------------------------------------------------
+
+PREFIX dh: <http://www.semanticweb.org/damhazardkg/ontology#>
+
+SELECT (COUNT(*) AS ?hazardTypeTriples) (COUNT(DISTINCT ?d) AS ?declarations)
+WHERE { ?d dh:hasHazardType ?ht }
+
+
+# ---------------------------------------------------------------------------
+# C6 -- class instance counts, for the knowledge graph statistics table.
+# ---------------------------------------------------------------------------
+
+PREFIX dh: <http://www.semanticweb.org/damhazardkg/ontology#>
+
+SELECT ?class (COUNT(DISTINCT ?s) AS ?instances)
+WHERE {
+  ?s a ?class .
+  FILTER (STRSTARTS(STR(?class), "http://www.semanticweb.org/damhazardkg/ontology#"))
+}
+GROUP BY ?class
+ORDER BY DESC(?instances)

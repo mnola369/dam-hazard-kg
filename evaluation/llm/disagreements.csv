@@ -1,0 +1,7 @@
+title,labels_hima,labels_atharv
+"WINDS, TORNADOES, HEAVY RAINS & FLOODING","severeStorm|tornado|heavyRain|flood
+",flood|heavyRain|tornado
+HEAVY RAINS & FLASH,heavyRain|flashFlood,heavyRain|severeStorm
+"TORRENTIAL RAIN, HIGH TIDE & WINDS",heavyRain|severeStorm,heavyRain
+"SEVERE WINTER ICE AND SNOW STORMS, HEAVY RAIN, FLOODING, TORNADOES, AND MUD AND",winterStorm|heavyRain|flood|tornado|debrisFlow,flood|heavyRain|tornado|winterStorm
+"SEVERE STORMS, FLOODING, MUDSLIDES, AND LANDSLIDES ASSOC W TS OTTO",severeStorm|flood|debrisFlow|hurricane,flood|severeStorm|debrisFlow

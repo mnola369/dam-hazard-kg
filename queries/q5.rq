@@ -1,0 +1,49 @@
+# q5.rq  --  additional query (use case 2: emergency planning gaps)
+# Which counties have repeated flood-related declarations and also hold high-
+# or significant-hazard dams with no emergency action plan?
+#
+# Sources joined:
+#   NID (USACE)       -- Dam, hasEAPStatus, hasHazardPotential
+#   Census            -- County, fipsCode, countyName; State, stateName
+#   KWG Hazards       -- DisasterDeclaration, declaredForCounty
+#   LLM classifier  -- hasHazardType, recovered from declaration title text
+#
+# Why integration is needed: the question is a conjunction across both
+# sources. Hazard potential and emergency-plan status are NID fields;
+# repeated flood declarations are a KWG pattern; and the hazard typing that
+# makes "flood-related" meaningful comes from the classifier. No single source
+# can rank counties this way.
+#
+# This query was written after the graph was populated, to test whether it
+# supports questions it was not designed around.
+#
+# Result: 1,100 of the 3,235 counties (34%) meet both conditions. Displayed
+# rows capped at 200; true size from counts.rq. Reported in the
+# Querying section.
+#
+# Note on the ranking: ordering by declaration count alone places counties
+# with many declarations and one qualifying dam above counties with fewer
+# declarations and many. Walsh County, North Dakota leads with 36
+# declarations and one dam, while Napa County, California (six dams, 19
+# declarations) ranks lower. A combined score would serve the stated purpose
+# better and is noted as future work.
+
+PREFIX dh:  <http://www.semanticweb.org/damhazardkg/ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?fips ?countyName ?stateName
+       (COUNT(DISTINCT ?dam) AS ?damsWithoutEAP)
+       (COUNT(DISTINCT ?d) AS ?floodDeclarations)
+WHERE {
+  ?dam a dh:Dam ; dh:hasEAPStatus dh:eap_No ;
+       dh:hasHazardPotential ?hp ; dh:locatedInCounty ?c .
+  FILTER (?hp IN (dh:hazardPotential_High, dh:hazardPotential_Significant))
+  ?c dh:fipsCode ?fips ; dh:countyName ?countyName ; dh:inState ?st .
+  ?st dh:stateName ?stateName .
+  ?d a dh:DisasterDeclaration ; dh:declaredForCounty ?c ; dh:hasHazardType ?ht .
+  VALUES ?ht { dh:hazardType_flood dh:hazardType_flashFlood dh:hazardType_heavyRain }
+}
+GROUP BY ?fips ?countyName ?stateName
+HAVING (COUNT(DISTINCT ?d) >= 2)
+ORDER BY DESC(?floodDeclarations) DESC(?damsWithoutEAP)
+LIMIT 200

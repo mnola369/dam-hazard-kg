@@ -1,0 +1,107 @@
+title,labels_hima,labels_atharv
+TROPICAL STORM ISIDORE,hurricane,hurricane
+"WINDS, TORNADOES, HEAVY RAINS & FLOODING","severeStorm|tornado|heavyRain|flood
+",flood|heavyRain|tornado
+FLOODING CAUSED BY LEVEE BREAK,flood|damLeveeBreak,flood|damLeveeBreak
+POTENTIAL FAILURE OF THE EMERGENCY SPILLWAY AT OROVILLE LAKE,damLeveeBreak,damLeveeBreak
+LOMA PRIETA EARTHQUAKE,earthquake ,earthquake
+NORTHRIDGE EARTHQUAKE,earthquake ,earthquake
+SEVERE STORM & FREEZING,severeStorm|winterStorm,severeStorm|winterStorm
+"TORNADOES, SEVERE STORMS, TORRENTIAL RAINS, AND FLASH FLOODING",tornado|severeStorm|heavyRain|flashFlood,flashFlood|heavyRain|tornado|severeStorm
+"DAM COLLAPSE, FLOODING",damLeveeBreak|flood,flood|damLeveeBreak
+"SEVERE STORMS, STRAIGHT-LINE WINDS, AND TORNADOES",severeStorm|tornado,tornado|severeStorm
+HEAVY RAINS & FLASH,heavyRain|flashFlood,heavyRain|severeStorm
+"RAIN/SNOW/WIND STORMS, FLOODING, MUDSLIDES",winterStorm|severeStorm|flood|debrisFlow,flood|severeStorm|winterStorm|debrisFlow
+"SEVERE STORMS, FLOODING, MUDSLIDES, AND TORNADOES",severeStorm|flood|debrisFlow|tornado,flood|tornado|severeStorm|debrisFlow
+"SEVERE STORMS, MUDSLIDES, FLOODING",severeStorm|debrisFlow|flood,flood|severeStorm|debrisFlow
+WAREHOUSE FIRE.,fire,fire
+"HEAVY RAINFALL, FLOODING, LANDSLIDES, AND MUDSLIDES",heavyRain|flood|debrisFlow,flood|heavyRain|debrisFlow
+LEVEE BREAK,damLeveeBreak,damLeveeBreak
+DIKE FAILURE & FLASH FLOODING,damLeveeBreak|flashFlood,flashFlood|damLeveeBreak
+FLASH FLOOD DUE TO DAM FAILURE,flashFlood|damLeveeBreak,flashFlood|damLeveeBreak
+"HEAVY RAINS, SNOWMELT AND FLOODING",heavyRain|flood,flood|heavyRain
+"SEVERE STORMS, TORNADOES, HAIL & FLOODS",severeStorm|tornado|flood,flood|tornado|severeStorm
+IMPACT OF DROUGHT,drought,drought
+"SEVERE STORMS, STRAIGHT-LINE WINDS, FLOODING, AND TORNADOES","severeStorm|flood|tornado
+",flood|tornado|severeStorm
+"FLOODING, LANDSLIDES, AND MUDSLIDES",flood|debrisFlow,flood|debrisFlow
+ICE CONDITIONS,winterStorm,winterStorm
+"EARTHQUAKE, SEISMIC WAVES & VOLCANIC ERUPTION",earthquake|other,earthquake|other
+"HIGH WINDS, HIGH SURF, AND HEAVY RAINFALL ASSOCIATED WITH TROPCIAL CYCLONE HETA",severeStorm|heavyRain|hurricane,heavyRain|hurricane|severeStorm
+SEVERE STORM & FLOODING,severeStorm|flood,flood|severeStorm
+"SEVERE STORMS, HEAVY RAINS, FLOODING, MUDSLIDES",severeStorm|heavyRain|flood|debrisFlow,flood|heavyRain|severeStorm|debrisFlow
+FLOODING AND LANDSLIDES,flood|debrisFlow,flood|debrisFlow
+DROUGHT & FREEZING,drought|winterStorm,winterStorm|drought
+"SEVERE STORMS, TORNADOES, FLOODING",severeStorm|tornado|flood,flood|tornado|severeStorm
+COVID-19 PANDEMIC,other,other
+"WILDFIRES, STRAIGHT-LINE WINDS, FLOODING, MUDFLOWS, AND DEBRIS FLOWS",fire|severeStorm|flood|debrisFlow,flood|severeStorm|fire|debrisFlow
+"SEVERE STORMS, SNOWMELT & FLOODING",severeStorm|flood,flood|severeStorm
+WILDFIRES AND MUDSLIDES,fire|debrisFlow,fire|debrisFlow
+"HEAVY RAINS, FLOODING & MUDSLIDES",heavyRain|flood|debrisFlow,flood|heavyRain|debrisFlow
+"SEVERE STORMS,FLASH FLOODS",severeStorm|flashFlood,flashFlood|severeStorm
+DROUGHT,drought,drought
+COALINGA EARTHQUAKE,earthquake,earthquake
+"SEVERE STORMS, HEAVY RAIN, FLASH FLOODS, FLOODING, MUDSLIDES",severeStorm|heavyRain|flashFlood|flood|debrisFlow,flood|flashFlood|heavyRain|severeStorm|debrisFlow
+"SEVERE STORMS, STRAIGHT LINE WINDS, AND TORNADOES",severeStorm|tornado,tornado|severeStorm
+TYPHOON ZELDA,hurricane,hurricane
+"SEVERE STORMS, TORNADOES, AND FLOODING FROM THE REMNANTS OF",severeStorm|tornado|flood,flood|tornado|severeStorm
+"SEVERE WINTER STORMS, LAND AND MUDSLIDES, FLOODING",winterStorm|debrisFlow|flood,flood|winterStorm|debrisFlow
+"TORRENTIAL RAIN, HIGH TIDE & WINDS",heavyRain|severeStorm,heavyRain
+"HEAVY RAIN, SNOWMELT & FLOODING",heavyRain|flood,flood|heavyRain
+"SEVERE STORMS, STRAIGHT-LINE WINDS, TORNADOES, FLOODING, LANDSLIDES, AND MUDSLIDE",severeStorm|tornado|flood|debrisFlow,flood|tornado|severeStorm|debrisFlow
+SEVERE WINTER STORMS AND MUDSLIDES,winterStorm|debrisFlow,winterStorm|debrisFlow
+"SEVERE STORMS, SNOWMELT, LAND/MUD SLIDES, FLOODING",severeStorm|debrisFlow|flood,flood|severeStorm|debrisFlow
+FLOODING ASSOCIATED WITH TROPICAL DEPRESSION FRAN,flood|hurricane,flood|hurricane
+"SEVERE STORMS, FLOODING, AND MUDSLIDES",severeStorm|debrisFlow|flood,flood|severeStorm|debrisFlow
+"SEVERE STORMS, FLOODING, & TORNADOES","severeStorm|flood|tornado
+",flood|tornado|severeStorm
+"SEVER STORMS, FLOODING AND LANDSLIDES",severeStorm|debrisFlow|flood,flood|severeStorm|debrisFlow
+"SEVERE STORMS, TORNADOES, STRAIGHT LINE WINDS, AND FLOODING",severeStorm|tornado|flood,flood|tornado|severeStorm
+EARTHQUAKE AND AFTERSHOCKS,earthquake,earthquake
+"GRASS, WILDLANDS, & FOREST FIRES",fire,fire
+TSUNAMI WAVE SURGE,other,other
+"SEVERE FLOODING, SEVER WINTER STORMS,HEAVY RAINS HIGH WINDS",flood|winterStorm|heavyRain|severeStorm,flood|heavyRain|severeStorm|winterStorm
+"SEVERE STORMS, FLOODING, AND A POTENTIAL DAM BREACH",severeStorm|flood|damLeveeBreak,flood|severeStorm|damLeveeBreak
+SEVERE DEEP FREEZE,winterStorm,winterStorm
+"SEVERE STORMS, HIGH WINDS, TORNADOES, AND FLOODING","severeStorm|flood|tornado
+",flood|tornado|severeStorm
+"SEVERE WINTER STORM, INCLUDING HIGH WINDS AND FREEZING TEMPERATURES",winterStorm|severeStorm,severeStorm|winterStorm
+THE EL NINO (THE SALMON INDUSTRY),other,other
+POTENTIAL TROPICAL CYCLONE NINE,hurricane,hurricane
+"SEVERE STORMS, TORNADOES, ICING & FLOODING",severeStorm|winterStorm|tornado|flood,flood|tornado|severeStorm|winterStorm
+"SEVERE WINTER STORMS, FREEZING, FLOODING",winterStorm|flood,flood|winterStorm
+TSUNAMI WAVES,other,other
+"SEVERE WINTER STORMS, HIGH WINDS, AND FLOODING",winterStorm|severeStorm|flood,flood|severeStorm|winterStorm
+SEVERE STORMS & EXTENSIVE FLOODING,severeStorm|flood,flood|severeStorm
+LEVEE BREAK & FLOODING,damLeveeBreak|flood,flood|damLeveeBreak
+"TORNADOES, FLOODING TORRENTIAL RAIN(TROP STORM ALBERTO)",tornado|flood|heavyRain|hurricane,flood|heavyRain|hurricane|tornado
+LOSS OF SPACE SHUTTLE COLUMBIA,other,other
+TYPHOON OLIVE,hurricane,hurricane
+HURRICANE MARCO AND TROPICAL STORM LAURA,hurricane,hurricane
+"SEVERE WINTER ICE STORM,FLASH FLOODING",winterStorm|flashFlood,flashFlood|winterStorm
+KILAUEA VOLCANIC ERUPTION AND EARTHQUAKES,earthquake|other,earthquake|other
+"SEVERE STORMS, HAIL, FLOODING, AND TORNADOES",severeStorm|flood|tornado,flood|tornado|severeStorm
+TYPHOON YUTU,hurricane,hurricane
+"HIGH WINDS, SEVERE  STORMS AND FLOODING",severeStorm|flood,flood|severeStorm
+"SEVERE WINTER STORM, MUD & LAND SLIDES, & FLOODING",winterStorm|debrisFlow|flood,flood|winterStorm|debrisFlow
+OLD GULCH & FOUNTAIN FIRES,fire,fire
+"SEVERE STORMS, HEAVY RAINS & FLOODING",severeStorm|heavyRain|flood,flood|heavyRain|severeStorm
+FLOODING AS A RESULT OF A LEVEE BREAK,damLeveeBreak|flood,flood|damLeveeBreak
+FLOOD DUE TO BROKEN DAM,damLeveeBreak|flood,flood|damLeveeBreak
+DROUGHT & IMPENDING FREEZE,drought|winterStorm,winterStorm|drought
+"SEVERE WINTER ICE AND SNOW STORMS, HEAVY RAIN, FLOODING, TORNADOES, AND MUD AND",winterStorm|heavyRain|flood|tornado|debrisFlow,flood|heavyRain|tornado|winterStorm
+FLASH FLOODING,flashFlood,flashFlood
+"SEVERE STORMS, FLOODING, MUDSLIDES, AND LANDSLIDES ASSOC W TS OTTO",severeStorm|flood|debrisFlow|hurricane,flood|severeStorm|debrisFlow
+DAM FAILURE,damLeveeBreak,damLeveeBreak
+CHLORINE BARGE ACCIDENT,other,other
+"SEVERE STORMS, STRAIGHT-LINE WINDS, FLOODING, LANDSLIDES, AND MUD",severeStorm|flood|debrisFlow,flood|severeStorm|debrisFlow
+"SEVERE STORM, TORNADO, AND FLOODING",severeStorm|tornado|flood,flood|tornado|severeStorm
+SEVERE STORMS AND FLOODING (TROPICAL STORM ALBERTO),severeStorm|flood|hurricane,flood|hurricane|severeStorm
+WILDLAND FIRE,fire,fire
+"HEAVY RAINS, FLASH FLOODS & MUD FLOWS",heavyRain|flashFlood|debrisFlow,flashFlood|heavyRain|debrisFlow
+"SEVERE STORMS, SNOW MELT & FLOODING",severeStorm|flood,flood|severeStorm
+"DROUGHT, LIVESTOCK LOSSES",drought,drought
+SEVERE DROUGHT,drought,drought
+FL-FIRES 04/15/99,fire,fire
+59TH PRESIDENTIAL INAUGURATION,other,other
+FLASH FLOODING & MUDSLIDES,flashFlood|debrisFlow,flashFlood|debrisFlow
